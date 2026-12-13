@@ -1,0 +1,14 @@
+.venv/
+.venv-local/
+data_private/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+# Derived research results require the same access review as source data.
+results/
