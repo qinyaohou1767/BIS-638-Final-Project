@@ -12,7 +12,7 @@ ICU use?
 
 We used the full MIMIC-IV v3.1 database (546,028 admissions) through
 BigQuery. We took each adult patient's first admission with an HF diagnosis
-code, which gave **31,364 patients** from 80,590 HF admissions. Patients were
+code, which gave 31,364 patients from 80,590 HF admissions. Patients were
 split into four groups by recorded diagnosis codes:
 
 | Group | Meaning |
@@ -50,11 +50,45 @@ Compared with patients who had neither DM nor CKD, after adjustment:
 - All three comorbidity groups had lower ICU use: 2.7 (DM only), 2.6 (CKD
   only), and 4.8 (DM and CKD) percentage points lower than the reference
   group's 39.9%.
-- The longer stays for the CKD-only and DM + CKD groups held in every
-  sensitivity analysis.
-  The lower ICU use did not hold when HF had to be the main diagnosis.
+- The longer stay for the DM + CKD group held in every sensitivity analysis.
+  The lower ICU use did not hold when HF had to be the main diagnosis (see
+  [Sensitivity analyses](#sensitivity-analyses)).
 
 ![Adjusted hospital outcomes](results/figures/adjusted_outcomes.png)
+
+## Sensitivity analyses
+
+We checked whether the results changed when we used different study
+definitions. Each row of the figure compares patients with both DM and CKD
+with patients who had neither condition recorded. These are unadjusted
+differences. A0 is the main analysis; the other rows change the diagnosis
+codes, eligibility, or ICU definition.
+
+| Analysis | What changed |
+| --- | --- |
+| S01 Principal HF | HF had to be the main (first-listed) diagnosis |
+| S02 Survived discharge | Excluded patients who died in hospital |
+| S03 Expanded HF | Used a broader set of HF codes |
+| S04 Expanded CKD | Used a broader set of CKD codes |
+| S05 Type 2 / unspecified DM | Counted only type 2 or unspecified diabetes |
+| S06 Transfers ICU | Defined ICU use from the `transfers` table instead of `icustays` |
+| S07 Exclude masked ages | Removed patients whose age is capped in MIMIC-IV |
+| S08 All admissions | Used every HF admission, not just the first |
+| S09 Exclude observation labels | Removed observation-type admissions (added after the main analysis) |
+
+![Sensitivity analyses](audit/figures/sensitivity_forest.png)
+
+- **Length of stay (left):** The difference stayed positive in every version,
+  at about one extra day (0.8 to 1.0 days). Every confidence interval was
+  above zero.
+- **ICU use (right):** The result was more sensitive to the cohort
+  definition. When HF had to be the principal diagnosis (S01), ICU use was
+  only 0.3 percentage points lower, compared with 3.3 points lower in the main
+  analysis, and the confidence interval included zero.
+
+So the LOS difference was consistent across the checks, while the ICU
+comparison depended more on how we defined the cohort. Full results are in
+[audit/sensitivity_contrasts_95ci.csv](audit/sensitivity_contrasts_95ci.csv).
 
 ## Limitations
 
