@@ -1,0 +1,85 @@
+{
+  "local_index_selection": [
+    {
+      "version": "A0",
+      "n": 31364,
+      "all_admission_ids_and_five_fields_match": true
+    },
+    {
+      "version": "S01",
+      "n": 5081,
+      "all_admission_ids_and_five_fields_match": true
+    },
+    {
+      "version": "S02",
+      "n": 29347,
+      "all_admission_ids_and_five_fields_match": true
+    },
+    {
+      "version": "S07",
+      "n": 28486,
+      "all_admission_ids_and_five_fields_match": true
+    },
+    {
+      "version": "S03",
+      "n": 31468,
+      "all_admission_ids_and_five_fields_match": true
+    }
+  ],
+  "sensitivity_contrast_rows": 84,
+  "independent_model_checks": [
+    {
+      "model": "adjusted_logistic",
+      "n": 31364,
+      "formula": "icu_use ~ C(comorbidity_group, Treatment(reference='G00')) + age10 + I(age10 ** 2) + age_obfuscated_flag + C(gender) + C(admission_type)",
+      "coefficient_and_se_match": true,
+      "max_finite_difference_gradient_error": 6.927736162509746e-11,
+      "HC0_manual_sandwich_match": true,
+      "max_cooks_distance": 0.0628108656074453,
+      "n_cooks_over_4_n": 546,
+      "max_leverage": 0.005522986176518347,
+      "max_abs_pearson_residual": 16.062861253336955,
+      "G11_G00_primary_difference": -0.04787819915612057,
+      "G11_G00_after_excluding_five_largest_Cooks": -0.04858074469015344,
+      "influence_exclusion_scope": "stress check only; primary cohort and results unchanged"
+    },
+    {
+      "model": "adjusted_gamma_log",
+      "n": 31364,
+      "formula": "hospital_los_days ~ C(comorbidity_group, Treatment(reference='G00')) + age10 + I(age10 ** 2) + age_obfuscated_flag + C(gender) + C(admission_type)",
+      "coefficient_and_se_match": true,
+      "max_finite_difference_gradient_error": 1.4379222257332458e-09,
+      "HC0_manual_sandwich_match": true,
+      "max_cooks_distance": 1.2712560396477086,
+      "n_cooks_over_4_n": 1972,
+      "max_leverage": 0.028873978242211294,
+      "max_abs_pearson_residual": 27.41348191007303,
+      "G11_G00_primary_difference": 0.6271402753982622,
+      "G11_G00_after_excluding_five_largest_Cooks": 0.656929172492025,
+      "influence_exclusion_scope": "stress check only; primary cohort and results unchanged"
+    }
+  ],
+  "independent_cloud_verification": {
+    "status": "passed",
+    "source_query": "sql/09_independent_source_audit.sql",
+    "shared_cohort_generator_used": false,
+    "primary_group_counts_icu_counts_los_sums_match": true,
+    "ICU_agreement_matches": true,
+    "export_rows": 69,
+    "sql_sha256": "a12a909591e648afd258adccb5c3e5850c4fbe98814b8e49e6abb68ed0285aa7"
+  },
+  "supplement": {
+    "S09_n": 25041,
+    "S09_rule": "Exclude admission_type containing OBSERVATION, then reselect first eligible; not a validated inpatient-status field",
+    "S09_index_changed_among_shared_patients": 2593,
+    "LOS_p99": 46.55340277777773,
+    "LOS_over_60_days_n": 141,
+    "LOS_top_one_percent_share_of_total_days": 0.08475368559478548,
+    "supplementary_status": "Post-hoc exploratory; not prespecified confirmatory analyses",
+    "bootstrap_replicates": 1000,
+    "seed": 6380,
+    "clinical_adjudication": false
+  },
+  "elapsed_seconds": 9.23345908295596,
+  "scope": "Checks on complete authorized extracts plus independent aggregate source SQL; no clinical adjudication or full clean-machine cloud re-extraction"
+}

@@ -1,0 +1,5 @@
+key_definition,n_records,n_unique_keys,duplicate_key_excess
+repeated sequence groups; different ICD versions,116,116,0
+hadm_id + seq_num + icd_version,6364488,6364488,0
+hadm_id + seq_num,6364488,6364372,116
+complete record,6364488,6364488,0

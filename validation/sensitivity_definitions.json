@@ -1,0 +1,36 @@
+{
+  "version": "sensitivity-definitions-v1",
+  "hf_extra_icd9_exact": [
+    "39891",
+    "40201",
+    "40211",
+    "40291",
+    "40401",
+    "40403",
+    "40411",
+    "40413",
+    "40491",
+    "40493"
+  ],
+  "hf_extra_icd10_exact": [
+    "I110",
+    "I130",
+    "I132"
+  ],
+  "ckd_extra": "ICD9 403/404; ICD10 I12/I13 and E0822/E0922/E1022/E1122/E1322",
+  "dm_t2_compatible": "ICD9 250 with fifth digit 0/2 (includes unspecified); ICD10 E11",
+  "transfers_icu_careunits_exact": [
+    "Cardiac Vascular Intensive Care Unit (CVICU)",
+    "Coronary Care Unit (CCU)",
+    "Intensive Care Unit (ICU)",
+    "Medical Intensive Care Unit (MICU)",
+    "Medical/Surgical Intensive Care Unit (MICU/SICU)",
+    "Neuro Surgical Intensive Care Unit (Neuro SICU)",
+    "Surgical Intensive Care Unit (SICU)",
+    "Trauma SICU (TSICU)"
+  ],
+  "titles_reviewed": 40,
+  "missing_code_titles": 0,
+  "non_icu_names_in_icustays_first_careunit_excluded": true,
+  "clinical_adjudication": false
+}

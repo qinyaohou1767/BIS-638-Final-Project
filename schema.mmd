@@ -1,0 +1,55 @@
+erDiagram
+    %% This diagram shows the keys used to link the MIMIC-IV source tables.
+    %% Diagnosis flags and ICU use are aggregated per admission before joining.
+    %% The index mart keeps a patient's first eligible admission.
+    %% Diagnosis titles are tied to the ICD version as well as the code.
+    %% Transfers supply the alternate ICU-use flag in S06.
+    patients ||--o{ admissions : subject_id
+    admissions ||--o{ diagnoses_icd : hadm_id
+    d_icd_diagnoses ||--o{ diagnoses_icd : "icd_code + icd_version"
+    admissions ||--o{ icustays : "hadm_id + subject_id"
+    admissions ||--o{ transfers : "hadm_id + subject_id"
+    patients ||--o| hf_index_mart : "first eligible admission"
+    admissions ||--o| hf_index_mart : hadm_id
+    patients {
+        int subject_id PK
+        int anchor_age
+        int anchor_year
+        string gender
+    }
+    admissions {
+        int hadm_id PK
+        int subject_id FK
+        datetime admittime
+        datetime dischtime
+    }
+    diagnoses_icd {
+        int hadm_id PK,FK
+        int seq_num PK
+        string icd_code PK,FK
+        int icd_version PK,FK
+    }
+    d_icd_diagnoses {
+        string icd_code PK
+        int icd_version PK
+        string long_title
+    }
+    icustays {
+        int stay_id PK
+        int hadm_id FK
+        int subject_id FK
+    }
+    transfers {
+        int transfer_id PK
+        int subject_id FK
+        int hadm_id FK
+        string careunit
+    }
+    hf_index_mart {
+        int subject_id PK
+        int hadm_id FK
+        int dm_flag
+        int ckd_flag
+        float hospital_los_days
+        int icu_use
+    }

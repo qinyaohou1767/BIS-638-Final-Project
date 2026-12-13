@@ -1,0 +1,40 @@
+{
+  "status": "explicit_code_families_v1_full_version_technical_audit_passed",
+  "families": {
+    "HF": {
+      "9": [
+        "428"
+      ],
+      "10": [
+        "I50"
+      ]
+    },
+    "DM": {
+      "9": [
+        "249",
+        "250"
+      ],
+      "10": [
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E13"
+      ]
+    },
+    "CKD": {
+      "9": [
+        "585"
+      ],
+      "10": [
+        "N18"
+      ]
+    }
+  },
+  "notes": [
+    "HF combination codes are not automatically included.",
+    "CKD is explicitly coded CKD; AKI alone is excluded.",
+    "DM includes the listed secondary/drug-related/type 1/type 2/other families."
+  ],
+  "clinical_adjudication": "not_performed"
+}

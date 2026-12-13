@@ -1,0 +1,54 @@
+[
+  {
+    "model": "crude_logistic",
+    "n": 31364,
+    "converged": true,
+    "formula": "icu_use ~ C(comorbidity_group, Treatment(reference='G00'))",
+    "covariance": "HC0",
+    "design_rank": 4,
+    "design_columns": 4,
+    "warnings": [],
+    "pearson_chi2_per_df": 1.0001275510204097,
+    "fitted_mean_min": 0.3613504483910703,
+    "fitted_mean_max": 0.3939788681429974
+  },
+  {
+    "model": "adjusted_logistic",
+    "n": 31364,
+    "converged": true,
+    "formula": "icu_use ~ C(comorbidity_group, Treatment(reference='G00')) + age10 + I(age10 ** 2) + age_obfuscated_flag + C(gender) + C(admission_type)",
+    "covariance": "HC0",
+    "design_rank": 16,
+    "design_columns": 16,
+    "warnings": [],
+    "pearson_chi2_per_df": 1.0093998857843554,
+    "fitted_mean_min": 0.00261246609668755,
+    "fitted_mean_max": 0.7053204942185873
+  },
+  {
+    "model": "crude_gamma_log",
+    "n": 31364,
+    "converged": true,
+    "formula": "hospital_los_days ~ C(comorbidity_group, Treatment(reference='G00'))",
+    "covariance": "HC0",
+    "design_rank": 4,
+    "design_columns": 4,
+    "warnings": [],
+    "pearson_chi2_per_df": 1.4557823610341116,
+    "fitted_mean_min": 7.755453094864561,
+    "fitted_mean_max": 8.817486274739744
+  },
+  {
+    "model": "adjusted_gamma_log",
+    "n": 31364,
+    "converged": true,
+    "formula": "hospital_los_days ~ C(comorbidity_group, Treatment(reference='G00')) + age10 + I(age10 ** 2) + age_obfuscated_flag + C(gender) + C(admission_type)",
+    "covariance": "HC0",
+    "design_rank": 16,
+    "design_columns": 16,
+    "warnings": [],
+    "pearson_chi2_per_df": 1.1311776917114018,
+    "fitted_mean_min": 0.8221810776200625,
+    "fitted_mean_max": 13.574673299627792
+  }
+]

@@ -1,0 +1,6 @@
+stage,n_admissions,n_patients
+01_linked_admissions,546028,223452
+02_valid_dates,545853,223382
+03_valid_dates_adult,545853,223382
+04_eligible_hf,80590,31364
+05_first_eligible,31364,31364

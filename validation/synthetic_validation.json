@@ -1,0 +1,26 @@
+{
+  "data_kind": "wholly_synthetic_not_MIMIC",
+  "engine": "SQLite",
+  "bigquery_dialect_executed": false,
+  "checks": {
+    "six_expected_patients": true,
+    "first_eligible_not_first_ever": true,
+    "adult_filter_before_index": true,
+    "invalid_dates_excluded_before_index": true,
+    "valid_zero_los_retained": true,
+    "deterministic_tie_break": true,
+    "no_diagnosis_times_icu_row_multiplication": true,
+    "multiple_icu_stays_counted_once_for_use": true,
+    "icu_aggregation_not_inflated_by_diagnoses": true,
+    "icu_on_other_admission_not_leaked": true,
+    "fractional_hospital_los": true,
+    "icd_version_and_decimal_normalization": true,
+    "aki_alone_not_ckd": true,
+    "high_age_deidentification_flag": true,
+    "principal_hf_reselects_first_eligible": true,
+    "survivor_analysis_does_not_reselect_later_admission": true
+  },
+  "passed": 16,
+  "total": 16,
+  "all_passed": true
+}

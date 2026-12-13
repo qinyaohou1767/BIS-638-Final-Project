@@ -1,0 +1,5 @@
+outcome,scale,definition,estimate,se,ci_low,ci_high
+icu_use,standardized_additive,mu11 - mu10 - mu01 + mu00,0.0049148576977570135,0.011039396520140807,-0.01672235948171897,0.026552074877232996
+icu_use,ratio_of_conditional_odds_ratios,exp(beta11 - beta10 - beta01),1.0216653281190924,,0.920056644001531,1.1344954133921301
+hospital_los_days,standardized_additive,mu11 - mu10 - mu01 + mu00,0.38778153226533796,0.2063269412391643,-0.016619272563424103,0.7921823370941
+hospital_los_days,ratio_of_conditional_mean_ratios,exp(beta11 - beta10 - beta01),1.05095255100519,,1.0003465335774602,1.1041186502784952

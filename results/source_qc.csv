@@ -1,0 +1,9 @@
+source,n_records,n_unique_keys,n_null_keys,duplicate_key_excess
+admissions,546028,546028,0,0
+d_icd_diagnoses,112107,112107,0,0
+diagnoses_icd,6364488,6364372,0,116
+icustays,94458,94458,0,0
+orphan_admissions_patient,0,,,
+orphan_diagnosis_admission_or_subject_mismatch,0,,,
+orphan_icu_admission_or_subject_mismatch,0,,,
+patients,364627,364627,0,0
